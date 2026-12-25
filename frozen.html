@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冷凍包怎麼訂｜小牛村</title>
+<meta name="description" content="小牛村冷凍包訂購教學：7-11 賣貨便下單、門市取貨。不會用賣貨便也可以用 LINE 請店家幫你訂。">
+<style>
+  :root{--paper:#F3EADA;--paper2:#E8DAC0;--card:#FBF6EC;--ink:#1F1B16;--brown:#6B4A2E;--red:#B22A1E;--cold:#2B5F8A;--line:#D6C4A3;--green:#06C755}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.7;
+       font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+  .serif{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+  a{color:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  .draft{background:var(--red);color:#fff;text-align:center;padding:8px 16px;font-size:14px;font-weight:700}
+  .top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:15px}
+  .top a{text-decoration:none;font-weight:700}
+  header{background:linear-gradient(180deg,rgba(31,27,22,.35),rgba(31,27,22,.88)),url("images/soup-and-tripe-noodles.jpg") center/cover;color:#fff}
+  header .hero{padding:56px 0 40px}
+  h1{font-size:clamp(38px,9vw,60px);margin:0;letter-spacing:.08em;font-weight:900;line-height:1.2}
+  .tag{font-size:19px;margin:12px 0 0;opacity:.95;max-width:30em}
+  section{padding:44px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:27px;margin:0 0 6px;letter-spacing:.08em}
+  h2::after{content:"";display:block;width:40px;height:3px;background:var(--red);margin-top:10px}
+  .lead{color:var(--brown);margin:14px 0 0}
+  .note{font-size:14px;color:var(--brown)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border:0;border-radius:999px;
+       text-decoration:none;font-weight:700;font-size:17px;font-family:inherit;cursor:pointer;text-align:center}
+  .b-red{background:var(--red);color:#fff}.b-cold{background:var(--cold);color:#fff}.b-line{background:var(--green);color:#fff}
+  .b-ghost{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+  .btn:focus-visible,.way:focus-within,input:focus-visible,textarea:focus-visible,summary:focus-visible,.qty button:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+  .block{display:flex;width:100%}
+
+  /* 品項 */
+  .goods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;padding:0;list-style:none}
+  .goods li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+  .goods b{display:block;font-size:17px}
+  .goods span{font-size:14px;color:var(--brown)}
+  .goods .price{display:block;margin-top:4px;color:var(--red);font-weight:700;font-size:16px}
+
+  /* 選方式 */
+  .ways{display:grid;gap:12px;margin-top:22px}
+  .way{position:relative;display:block;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:16px 18px 16px 54px;cursor:pointer}
+  .way input{position:absolute;left:18px;top:20px;width:22px;height:22px;accent-color:var(--red);margin:0}
+  .way b{display:block;font-size:19px}
+  .way span{display:block;font-size:15px;color:var(--brown)}
+  .way .rec{display:inline-block;margin-left:8px;background:var(--red);color:#fff;font-size:12px;padding:1px 8px;border-radius:4px;vertical-align:middle}
+  .way:has(input:checked){border-color:var(--red);background:#fff}
+
+  .panel{margin-top:26px}
+  .panel[hidden]{display:none}
+  .panel h3{font-size:22px;margin:0 0 4px}
+  .steps{list-style:none;padding:0;margin:20px 0;counter-reset:s}
+  .steps li{position:relative;padding:0 0 20px 56px;counter-increment:s}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;
+       background:var(--cold);color:#fff;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:19px;top:44px;bottom:4px;width:2px;background:var(--line)}
+  .steps b{display:block;font-size:18px}
+  .steps span{color:var(--brown);font-size:15.5px}
+  .tip{background:var(--paper2);border-radius:8px;padding:14px 16px;font-size:15.5px;margin:18px 0}
+
+  /* 表單 */
+  fieldset{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:18px;margin:18px 0}
+  legend{font-weight:900;font-size:18px;padding:0 8px}
+  .item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dotted var(--line)}
+  .item:last-of-type{border-bottom:0}
+  .item .nm b{display:block}
+  .item .nm span{font-size:14px;color:var(--brown)}
+  .qty{display:flex;align-items:center;flex:none}
+  .qty button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;font-size:24px;line-height:1;cursor:pointer;color:var(--ink);font-family:inherit}
+  .qty button:disabled{opacity:.3;cursor:default}
+  .qty output{width:44px;text-align:center;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+  .total{margin:14px 0 0;font-weight:700;font-size:18px;text-align:right}
+  .total small{display:block;font-weight:400;font-size:14px;color:var(--brown)}
+  label.f{display:block;margin-top:14px;font-weight:700}
+  label.f small{font-weight:400;color:var(--brown)}
+  input[type=text],input[type=tel],textarea{width:100%;margin-top:6px;padding:12px 14px;font-size:17px;font-family:inherit;
+       border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+  textarea{min-height:76px;resize:vertical}
+  [aria-invalid=true]{border-color:var(--red)!important}
+  .err{color:var(--red);font-size:14.5px;font-weight:700;margin:4px 0 0}
+  .err:empty{display:none}
+  .actions{display:grid;gap:10px;margin-top:8px}
+  .preview{white-space:pre-wrap;background:#fff;border:1px dashed var(--brown);border-radius:8px;padding:14px 16px;font-size:15.5px;margin:16px 0 0}
+  .sent{background:var(--paper2);border-radius:8px;padding:14px 16px;margin-top:14px}
+  .sent[hidden]{display:none}
+
+  /* 常見問題 */
+  details{border-bottom:1px solid var(--line);padding:4px 0}
+  summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:17.5px}
+  details p{margin:0 0 14px;color:var(--brown)}
+
+  footer{background:var(--ink);color:var(--paper2);padding:32px 0 40px;font-size:14px;text-align:center}
+  .bar{display:none}
+  @media(max-width:720px){
+    .goods{grid-template-columns:1fr}
+    .bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+         background:rgba(243,234,218,.96);border-top:1px solid var(--line);z-index:5}
+    .bar[hidden]{display:none}
+    .bar .btn{min-height:48px;padding:8px 10px;font-size:16px}
+    body.has-bar footer{padding-bottom:100px}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="draft" id="draft" hidden>草稿預覽：品項與價格為範例，尚未正式上線</div>
+
+<header>
+  <div class="wrap">
+    <div class="top"><a href="./">← 小牛村首頁</a><a href="tel:088883064">08-8883064</a></div>
+    <div class="hero">
+      <h1 class="serif">冷凍包怎麼訂</h1>
+      <p class="tag">小牛村自家熬的湯頭，冷凍寄到你家附近的 7-11。不在恆春，也能在家煮一碗。</p>
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <h2 class="serif">選一個適合你的方式</h2>
+    <div class="ways" role="radiogroup" aria-label="訂購方式">
+      <label class="way"><input type="radio" name="way" value="myship" checked>
+        <b>7-11 取貨，自己下單<span class="rec">最快</span></b>
+        <span>用「賣貨便」下單，到你家附近的 7-11 領。</span></label>
+      <label class="way"><input type="radio" name="way" value="line">
+        <b>不會用賣貨便，請店家幫我</b>
+        <span>在這裡點一點要買什麼，用 LINE 傳給我們就好。</span></label>
+      <label class="way" id="wayHome"><input type="radio" name="way" value="home">
+        <b>想要宅配到家</b>
+        <span>送到家裡或公司、想寄給親友。</span></label>
+    </div>
+
+    <!-- 方式一：賣貨便 -->
+    <div class="panel" id="p-myship">
+      <h3 class="serif">用賣貨便下單，4 個步驟</h3>
+      <ol class="steps">
+        <li><b>打開小牛村的冷凍賣場</b><span>按下面的藍色按鈕就會打開。</span></li>
+        <li><b>登入 7-11 會員（OPEN POINT）</b><span>還不是會員的話，用手機號碼免費註冊，大約 1 分鐘。</span></li>
+        <li><b>選口味和數量，選取貨門市</b><span>門市選離你最近的 7-11。收件人姓名請填本名，取貨時店員會核對證件。</span></li>
+        <li><b>送出訂單，等到貨通知</b><span>包裹送到門市後 7-11 會通知你，帶證件到櫃檯領取。</span></li>
+      </ol>
+      <a class="btn b-cold block" id="goMyship" target="_blank" rel="noopener" href="#">前往賣貨便下單（冷凍）</a>
+      <p class="tip">卡在某一步？直接 <a id="lineHelp" href="#"><b>LINE 問我們</b></a>，或改用上面第二個方式，讓我們幫你處理。</p>
+    </div>
+
+    <!-- 方式二、三：訂購表單 -->
+    <div class="panel" id="p-form" hidden>
+      <h3 class="serif" id="formTitle">填好後用 LINE 傳給我們</h3>
+      <p class="lead" id="formLead"></p>
+      <form id="orderForm" novalidate>
+        <fieldset>
+          <legend>1　要買什麼</legend>
+          <div id="items"></div>
+          <p class="total" id="total" aria-live="polite"></p>
+          <p class="err" id="e-items" role="alert"></p>
+        </fieldset>
+        <fieldset>
+          <legend>2　寄給誰</legend>
+          <label class="f" for="f-name">收件人姓名 <small>（請填本名）</small></label>
+          <input type="text" id="f-name" autocomplete="name" aria-describedby="e-name">
+          <p class="err" id="e-name" role="alert"></p>
+
+          <label class="f" for="f-phone">手機號碼</label>
+          <input type="tel" id="f-phone" autocomplete="tel" inputmode="tel" placeholder="例：0912345678" aria-describedby="e-phone">
+          <p class="err" id="e-phone" role="alert"></p>
+
+          <div id="g-store">
+            <label class="f" for="f-store">要在哪一間 7-11 取貨</label>
+            <input type="text" id="f-store" placeholder="例：恆春門市，或寫門市地址" aria-describedby="e-store h-store">
+            <p class="note" id="h-store">不確定門市名稱？到 <a href="https://emap.pcsc.com.tw/" target="_blank" rel="noopener">7-11 門市查詢</a> 找離你最近的一間。</p>
+            <p class="err" id="e-store" role="alert"></p>
+          </div>
+          <div id="g-addr" hidden>
+            <label class="f" for="f-addr">收件地址</label>
+            <input type="text" id="f-addr" autocomplete="street-address" placeholder="含縣市、區、路名、門牌" aria-describedby="e-addr">
+            <p class="err" id="e-addr" role="alert"></p>
+          </div>
+
+          <label class="f" for="f-note">備註 <small>（可不填）</small></label>
+          <textarea id="f-note" placeholder="例：希望週末前到、要送禮"></textarea>
+        </fieldset>
+        <div class="actions">
+          <button type="submit" class="btn b-line">用 LINE 傳送訂單</button>
+          <button type="button" class="btn b-ghost" id="copyBtn">複製訂單文字</button>
+        </div>
+        <p class="note">你填的內容不會存在這個網站上，只會變成一則 LINE 訊息，由你自己按下傳送。我們收到後會回覆金額、運費與付款方式。</p>
+        <div class="sent" id="sent" hidden>
+          <b id="sentMsg"></b>
+          <p class="note" style="margin:6px 0 0">沒有跳到 LINE？先按「複製訂單文字」，再打開 <a id="lineAdd" href="#" target="_blank" rel="noopener"><b>小牛村 LINE</b></a> 貼上傳送。</p>
+          <div class="preview" id="preview"></div>
+        </div>
+      </form>
+    </div>
+
+    <!-- 方式三：宅配（賣貨便已開店到宅時） -->
+    <div class="panel" id="p-home-myship" hidden>
+      <h3 class="serif">宅配也是在賣貨便下單</h3>
+      <p class="lead">步驟跟 7-11 取貨一樣，只有一個地方不同：結帳時「配送方式」請選<b>宅配</b>，再填收件地址。</p>
+      <p><a class="btn b-cold block" id="goMyship2" target="_blank" rel="noopener" href="#">前往賣貨便下單（冷凍）</a></p>
+    </div>
+
+    <!-- 方式三：不提供宅配時 -->
+    <div class="panel" id="p-home-off" hidden>
+      <h3 class="serif">目前只提供 7-11 門市取貨</h3>
+      <p class="lead">冷凍包現在都是寄到 7-11，由門市的冷凍櫃幫你保管。不用在家等貨車，下班、半夜都能去領。</p>
+      <p class="tip">家裡附近沒有 7-11，或是有其他需求，歡迎 <a id="lineHelp2" href="#"><b>LINE 問我們</b></a>。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="serif">有哪些冷凍包</h2>
+    <ul class="goods" id="goods"></ul>
+    <p class="note">實際品項、庫存與價格以賣貨便賣場為準。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="serif">常見問題</h2>
+    <div style="margin-top:18px">
+      <details><summary>一定要加入 7-11 會員嗎？</summary>
+        <p>用賣貨便下單需要登入 OPEN POINT 會員，用手機號碼就能免費註冊。不想註冊也沒關係，改選「不會用賣貨便，請店家幫我」，用 LINE 訂就可以。</p></details>
+      <details><summary>運費多少？</summary>
+        <p id="faqFee"></p></details>
+      <details><summary>怎麼付款？</summary>
+        <p>在賣貨便結帳時選付款方式。選「取貨付款」的話，到門市領包裹時再付現金即可。</p></details>
+      <details><summary>多久會到？到了怎麼知道？</summary>
+        <p id="faqArrive"></p></details>
+      <details><summary>可以宅配到家嗎？</summary>
+        <p id="faqHome"></p></details>
+      <details><summary>可以跟牛肉乾、辣油一起訂嗎？</summary>
+        <p>牛肉乾、豬肉乾、辣油是常溫商品，和冷凍包分開寄送，需要到 <a id="goAmbient" href="#" target="_blank" rel="noopener"><b>常溫賣場</b></a> 另外下一張訂單。</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>© 小牛村　屏東縣恆春鎮中正路186號<br>08-8883064　｜　<a href="privacy.html">隱私權政策</a></footer>
+
+<div class="bar" id="bar">
+  <a class="btn b-cold" id="barMyship" target="_blank" rel="noopener" href="#">賣貨便下單</a>
+  <a class="btn b-line" id="barLine" href="#">LINE 問我們</a>
+</div>
+
+<script src="js/shop-config.js"></script>
+<script src="js/order.js"></script>
+</body>
+</html>

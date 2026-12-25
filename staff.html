@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>店家小抄：冷凍包回覆範本｜小牛村</title>
+<style>
+  :root{--paper:#F3EADA;--paper2:#E8DAC0;--card:#FBF6EC;--ink:#1F1B16;--brown:#6B4A2E;--red:#B22A1E;--cold:#2B5F8A;--line:#D6C4A3}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.7;
+       font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+  main{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:28px;letter-spacing:.06em;margin:0 0 4px}
+  h2{font-size:21px;margin:36px 0 4px;color:var(--red)}
+  .lead,.when{color:var(--brown)}
+  .when{font-size:15px;margin:0 0 10px}
+  .tpl{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0 22px}
+  .tpl h3{margin:0;font-size:18px}
+  pre{white-space:pre-wrap;word-break:break-word;font:inherit;background:#fff;border:1px dashed var(--brown);border-radius:8px;padding:12px 14px;margin:0 0 12px}
+  button{min-height:48px;padding:10px 22px;border:0;border-radius:999px;background:var(--cold);color:#fff;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}
+  button.done{background:var(--brown)}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+  ul{padding-left:1.2em}
+  li{margin:6px 0}
+  code{background:var(--paper2);padding:1px 6px;border-radius:4px;font-size:.92em;word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+  <h1>店家小抄</h1>
+  <p class="lead">客人問冷凍包時，按「複製」貼到 LINE 或 Facebook 回覆就好，不用每次重打。這一頁只給店裡自己用，搜尋引擎找不到。</p>
+
+  <h2>客人問的時候</h2>
+  <div id="ask"></div>
+
+  <h2>收到訂單之後</h2>
+  <div id="after"></div>
+
+  <h2>可以一次設定好的地方</h2>
+  <ul>
+    <li><b>LINE 自動回應：</b>在 LINE 官方帳號後台設定關鍵字「冷凍」「訂購」「宅配」「賣貨便」，回覆內容貼上面第 1、3 則，客人半夜問也會馬上收到。</li>
+    <li><b>LINE 圖文選單：</b>放一格「冷凍包怎麼訂」，連到 <code id="u1"></code>。</li>
+    <li><b>Facebook、Google 商家檔案：</b>把訂購連結換成 <code id="u2"></code>，客人先看到教學再去賣貨便。</li>
+    <li><b>店內：</b>列印 <a href="poster.html">QR 海報</a> 放在櫃檯或桌上，內用客人掃了就能訂回家。</li>
+  </ul>
+</main>
+
+<script src="js/shop-config.js"></script>
+<script>
+(function () {
+  var S = window.SHOP, page = S.siteUrl + 'frozen.html';
+  document.getElementById('u1').textContent = page;
+  document.getElementById('u2').textContent = page;
+
+  var homeReply = {
+    ask: '可以幫你安排宅配。請打開這個頁面，選好品項、填上地址，再用 LINE 傳給我們，我們會回覆運費和出貨時間：\n' + page + '#home\n\n如果家附近有 7-11，門市取貨的運費比較省，也不用在家等貨車，可以參考看看。',
+    myship: '可以宅配。一樣在賣貨便下單，結帳時配送方式選「宅配」再填地址就可以：\n' + page + '#home',
+    off: '冷凍包目前只提供 7-11 門市取貨。門市有冷凍櫃幫你保管，不用在家等貨車，隨時都能去領。訂購教學在這裡：\n' + page
+  };
+
+  var ask = [
+    { t: '1　「冷凍包怎麼訂？」', w: '最常用。客人只要開口問，就先丟這則。',
+      b: '冷凍包可以線上訂，寄到你家附近的 7-11 取貨。\n訂購教學和下單連結都在這裡：\n' + page + '\n\n照著 4 個步驟就能完成，哪一步卡住直接回我們訊息。' },
+    { t: '2　「我不會用賣貨便」「我沒有 7-11 會員」', w: '客人不用註冊，填完表單會自動變成一則 LINE 訊息傳給店裡。',
+      b: '沒關係，不用賣貨便也可以訂。\n打開這個連結，點一點要買的品項、填上要取貨的 7-11 門市，再按「用 LINE 傳送訂單」就好：\n' + page + '#line\n\n我們收到後會回覆你金額和付款方式。' },
+    { t: '3　「可以宅配嗎？」', w: '依設定檔的宅配方式自動換內容。',
+      b: homeReply[S.homeDelivery.mode] || homeReply.ask }
+  ];
+  var after = [
+    { t: '4　收到 LINE 訂單，回覆確認', w: '把底線的地方填上再傳。',
+      b: '收到你的訂單了，跟你確認：\n品項：＿＿＿\n金額：＿＿＿ 元（含運費 ＿＿ 元）\n取貨門市：＿＿＿\n付款方式：＿＿＿\n\n沒問題的話回覆「OK」，我們就安排出貨。' },
+    { t: '5　出貨通知', w: '寄出當天傳。',
+      b: '你的冷凍包今天寄出了，大約 2 到 5 天會到門市。到店後 7-11 會通知你，記得帶證件去領，領回家請盡快放進冷凍庫。' },
+    { t: '6　到貨後關心、提醒回購', w: '到貨大約一週後傳，回購率會高很多。',
+      b: '冷凍包收到了嗎？煮起來還合口味嗎？\n之後想再訂，直接點這裡就可以：\n' + page }
+  ];
+
+  function render(list, boxId) {
+    var box = document.getElementById(boxId);
+    list.forEach(function (x) {
+      var d = document.createElement('div'); d.className = 'tpl';
+      var h = document.createElement('h3'); h.textContent = x.t;
+      var w = document.createElement('p'); w.className = 'when'; w.textContent = x.w;
+      var p = document.createElement('pre'); p.textContent = x.b;
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = '複製這則';
+      b.addEventListener('click', function () {
+        var ok = function () {
+          b.textContent = '已複製'; b.classList.add('done');
+          setTimeout(function () { b.textContent = '複製這則'; b.classList.remove('done'); }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(x.b).then(ok, function () { b.textContent = '請長按上方文字複製'; });
+        } else {
+          var r = document.createRange(); r.selectNodeContents(p);
+          var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+          try { document.execCommand('copy'); ok(); } catch (e) { b.textContent = '請長按上方文字複製'; }
+        }
+      });
+      d.appendChild(h); d.appendChild(w); d.appendChild(p); d.appendChild(b);
+      box.appendChild(d);
+    });
+  }
+  render(ask, 'ask');
+  render(after, 'after');
+})();
+</script>
+</body>
+</html>

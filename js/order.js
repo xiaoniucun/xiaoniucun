@@ -1,0 +1,245 @@
+/* 小牛村 冷凍包訂購頁：品項清單、訂購方式切換、LINE 訂單訊息 */
+(function () {
+  'use strict';
+  var S = window.SHOP;
+  var $ = function (id) { return document.getElementById(id); };
+  var qty = {};
+  var way = 'myship';
+
+  function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
+
+  // 開啟官方帳號聊天室並預先帶入文字
+  function lineUrl(text) {
+    return 'https://line.me/R/oaMessage/%40' + S.lineId + '/?' + encodeURIComponent(text);
+  }
+
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  /* ---------- 固定連結與文字 ---------- */
+  function setup() {
+    if (S.draft) $('draft').hidden = false;
+    ['goMyship', 'goMyship2', 'barMyship'].forEach(function (id) { $(id).href = S.myship.frozen; });
+    $('goAmbient').href = S.myship.ambient;
+    $('lineAdd').href = S.lineAddUrl;
+    var ask = lineUrl('你好，我想訂冷凍包，想請問：');
+    ['lineHelp', 'lineHelp2', 'barLine'].forEach(function (id) { $(id).href = ask; });
+
+    $('faqFee').textContent = S.cvs.feeText ||
+      '7-11 門市取貨的運費以賣貨便結帳畫面顯示的金額為準。';
+    $('faqArrive').textContent = '出貨後通常 2 到 5 天送到你選的門市，到店時 7-11 會通知你。' +
+      (S.cvs.pickupDays ? '請在到店後 ' + S.cvs.pickupDays + ' 天內取貨，' : '請在通知的期限內取貨，') +
+      '超過期限包裹會被退回。';
+
+    var h = S.homeDelivery;
+    var homeText = {
+      myship: '可以。在賣貨便結帳時，配送方式選「宅配」並填地址即可。',
+      off: '目前只提供 7-11 門市取貨。門市有冷凍櫃保管，不用在家等貨車，隨時可以去領。',
+      ask: '可以詢問。選上面的「想要宅配到家」填好資料，用 LINE 傳給我們，我們會回覆運費與出貨時間。'
+    };
+    $('faqHome').textContent = homeText[h.mode] || homeText.ask;
+
+    document.body.classList.add('has-bar');
+  }
+
+  /* ---------- 品項 ---------- */
+  function renderGoods() {
+    var ul = $('goods');
+    S.products.forEach(function (p) {
+      var li = el('li');
+      li.appendChild(el('b', null, p.name));
+      if (p.desc) li.appendChild(el('span', null, p.desc));
+      li.appendChild(el('span', { class: 'price' }, p.price == null ? '價格請洽店家' : money(p.price)));
+      ul.appendChild(li);
+    });
+  }
+
+  function renderItems() {
+    var box = $('items');
+    S.products.forEach(function (p) {
+      qty[p.id] = 0;
+      var row = el('div', { class: 'item' });
+      var nm = el('div', { class: 'nm' });
+      nm.appendChild(el('b', null, p.name));
+      nm.appendChild(el('span', null, [p.desc, p.price == null ? '' : money(p.price)].filter(Boolean).join('・')));
+      var q = el('div', { class: 'qty' });
+      var minus = el('button', { type: 'button', 'aria-label': p.name + ' 減少一份' }, '−');
+      var out = el('output', { 'aria-label': p.name + ' 數量' }, '0');
+      var plus = el('button', { type: 'button', 'aria-label': p.name + ' 增加一份' }, '+');
+      minus.disabled = true;
+      function set(n) {
+        qty[p.id] = Math.max(0, Math.min(99, n));
+        out.textContent = qty[p.id];
+        minus.disabled = qty[p.id] === 0;
+        renderTotal();
+        $('e-items').textContent = '';
+      }
+      minus.addEventListener('click', function () { set(qty[p.id] - 1); });
+      plus.addEventListener('click', function () { set(qty[p.id] + 1); });
+      q.appendChild(minus); q.appendChild(out); q.appendChild(plus);
+      row.appendChild(nm); row.appendChild(q);
+      box.appendChild(row);
+    });
+    renderTotal();
+  }
+
+  function summary() {
+    var count = 0, sum = 0, unknown = false, lines = [];
+    S.products.forEach(function (p) {
+      var n = qty[p.id];
+      if (!n) return;
+      count += n;
+      if (p.price == null) unknown = true; else sum += p.price * n;
+      lines.push('・' + p.name + ' × ' + n);
+    });
+    return { count: count, sum: sum, unknown: unknown, lines: lines };
+  }
+
+  function renderTotal() {
+    var s = summary(), t = $('total');
+    t.textContent = '';
+    if (!s.count) { t.textContent = '尚未選擇品項'; return; }
+    t.appendChild(document.createTextNode('共 ' + s.count + ' 份' + (s.unknown ? '' : '　小計 ' + money(s.sum))));
+    var h = S.homeDelivery, tail = s.unknown ? '金額與運費由店家回覆確認' : '運費另計，由店家回覆確認';
+    if (way === 'home' && h.minAmount && !s.unknown && s.sum < h.minAmount) {
+      tail = '宅配需滿 ' + money(h.minAmount) + '，還差 ' + money(h.minAmount - s.sum);
+    }
+    t.appendChild(el('small', null, tail));
+  }
+
+  /* ---------- 訂購方式切換 ---------- */
+  function showWay(w, scroll) {
+    var h = S.homeDelivery;
+    way = w;
+    var radio = document.querySelector('input[name=way][value=' + w + ']');
+    if (radio) radio.checked = true;
+
+    var formOn = w === 'line' || (w === 'home' && h.mode === 'ask');
+    $('p-myship').hidden = w !== 'myship';
+    $('p-form').hidden = !formOn;
+    $('p-home-myship').hidden = !(w === 'home' && h.mode === 'myship');
+    $('p-home-off').hidden = !(w === 'home' && h.mode === 'off');
+    $('bar').hidden = formOn; // 填表時收起底部按鈕，避免擋到鍵盤
+
+    if (formOn) {
+      var home = w === 'home';
+      $('g-store').hidden = home;
+      $('g-addr').hidden = !home;
+      $('formTitle').textContent = home ? '填好宅配資料，用 LINE 傳給我們' : '填好後用 LINE 傳給我們';
+      var lead = home
+        ? ['宅配到府由我們另外安排出貨。', h.shipDay ? h.shipDay + '統一出貨。' : '',
+           h.minAmount ? '需滿 ' + money(h.minAmount) + '。' : '',
+           h.feeText ? h.feeText + '。' : '運費與出貨時間我們會用 LINE 回覆你。'].join('')
+        : '不用註冊、不用下載。選好品項、留下取貨門市，我們幫你安排寄到 7-11。';
+      $('formLead').textContent = lead;
+      renderTotal();
+    }
+    if (scroll) $('how').scrollIntoView();
+  }
+
+  /* ---------- 表單 ---------- */
+  var fields = [
+    { id: 'f-name', err: 'e-name', msg: '請填收件人姓名', ok: function (v) { return v.length >= 2; } },
+    { id: 'f-phone', err: 'e-phone', msg: '請填可以聯絡到你的電話號碼', ok: function (v) { return v.replace(/\D/g, '').length >= 8; } },
+    { id: 'f-store', err: 'e-store', msg: '請填取貨的 7-11 門市名稱或地址', ok: function (v) { return v.length >= 2; }, when: function () { return way !== 'home'; } },
+    { id: 'f-addr', err: 'e-addr', msg: '請填完整的收件地址', ok: function (v) { return v.length >= 6; }, when: function () { return way === 'home'; } }
+  ];
+
+  function val(id) { return $(id).value.trim(); }
+
+  function validate() {
+    var first = null, s = summary();
+    if (!s.count) {
+      $('e-items').textContent = '請先選擇要買的品項和數量';
+      first = document.querySelector('#items button[aria-label$="增加一份"]');
+    }
+    fields.forEach(function (f) {
+      var input = $(f.id), on = !f.when || f.when();
+      var bad = on && !f.ok(val(f.id));
+      $(f.err).textContent = bad ? f.msg : '';
+      if (bad) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+      if (bad && !first) first = input;
+    });
+    if (first) { first.focus(); return false; }
+    return true;
+  }
+
+  function orderText() {
+    var s = summary(), home = way === 'home';
+    var out = [home ? '【冷凍包訂購｜宅配】' : '【冷凍包訂購｜7-11 取貨】'].concat(s.lines);
+    out.push(s.unknown ? '共 ' + s.count + ' 份（金額請店家回覆）' : '共 ' + s.count + ' 份，小計 ' + money(s.sum) + '（運費另計）');
+    out.push('');
+    out.push('收件人：' + val('f-name'));
+    out.push('電話：' + val('f-phone'));
+    out.push(home ? '地址：' + val('f-addr') : '取貨門市：' + val('f-store'));
+    if (val('f-note')) out.push('備註：' + val('f-note'));
+    return out.join('\n');
+  }
+
+  function showSent(msg, text) {
+    $('sentMsg').textContent = msg;
+    $('preview').textContent = text;
+    $('sent').hidden = false;
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = el('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? resolve() : reject(); } catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+
+  function bindForm() {
+    $('orderForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!validate()) return;
+      var text = orderText();
+      showSent('正在打開 LINE，請在 LINE 裡按下傳送。', text);
+      window.location.href = lineUrl(text);
+    });
+    $('copyBtn').addEventListener('click', function () {
+      if (!validate()) return;
+      var text = orderText();
+      copy(text).then(
+        function () { showSent('已複製訂單文字，請貼到小牛村的 LINE 傳送。', text); },
+        function () { showSent('無法自動複製，請長按下方文字手動複製。', text); }
+      );
+    });
+    fields.forEach(function (f) {
+      $(f.id).addEventListener('input', function () {
+        $(f.err).textContent = '';
+        $(f.id).removeAttribute('aria-invalid');
+      });
+    });
+  }
+
+  /* ---------- 啟動 ---------- */
+  setup();
+  renderGoods();
+  renderItems();
+  bindForm();
+
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=way]'), function (r) {
+    r.addEventListener('change', function () {
+      showWay(r.value, false);
+      history.replaceState(null, '', '#' + r.value);
+    });
+  });
+
+  // 可以直接傳 frozen.html#line 或 #home 給客人，打開就是對應的方式
+  function fromHash(scroll) {
+    var w = location.hash.replace('#', '');
+    if (w === 'myship' || w === 'line' || w === 'home') showWay(w, scroll);
+  }
+  window.addEventListener('hashchange', function () { fromHash(true); });
+  showWay('myship', false);
+  fromHash(true);
+})();
