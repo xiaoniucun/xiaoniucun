@@ -166,14 +166,14 @@
           <input type="text" id="f-name" autocomplete="name" aria-describedby="e-name">
           <p class="err" id="e-name" role="alert"></p>
 
-          <label class="f" for="f-phone">手機號碼</label>
+          <label class="f" for="f-phone">手機號碼 <small>（到貨簡訊會寄到這支手機）</small></label>
           <input type="tel" id="f-phone" autocomplete="tel" inputmode="tel" placeholder="例：0912345678" aria-describedby="e-phone">
           <p class="err" id="e-phone" role="alert"></p>
 
           <div id="g-store">
             <label class="f" for="f-store">要在哪一間 7-11 取貨</label>
-            <input type="text" id="f-store" placeholder="例：恆春門市，或寫門市地址" aria-describedby="e-store h-store">
-            <p class="note" id="h-store">不確定門市名稱？到 <a href="https://emap.pcsc.com.tw/" target="_blank" rel="noopener">7-11 門市查詢</a> 找離你最近的一間。</p>
+            <input type="text" id="f-store" placeholder="例：恆春門市，或 6 碼店號" aria-describedby="e-store h-store">
+            <p class="note" id="h-store">不確定門市名稱？到 <a href="https://emap.pcsc.com.tw/" target="_blank" rel="noopener">7-11 門市查詢</a> 找離你最近的一間。查得到 6 碼「店號」的話，直接填店號最準確。</p>
             <p class="err" id="e-store" role="alert"></p>
           </div>
           <div id="g-addr" hidden>
@@ -257,6 +257,7 @@
 </div>
 
 <script src="js/shop-config.js"></script>
+<script src="js/rules.js"></script>
 <script src="js/order.js"></script>
 </body>
 </html>

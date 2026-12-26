@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>店家工具：LINE 訂單轉賣貨便匯入檔｜小牛村</title>
+<style>
+  :root{--paper:#F3EADA;--paper2:#E8DAC0;--card:#FBF6EC;--ink:#1F1B16;--brown:#6B4A2E;--red:#B22A1E;--cold:#2B5F8A;--line:#D6C4A3;--ok:#2E6B3A}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.65;
+       font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+  main{max-width:860px;margin:0 auto;padding:28px 20px 80px}
+  h1{font-size:26px;letter-spacing:.04em;margin:0 0 4px}
+  h2{font-size:20px;margin:34px 0 6px;color:var(--red)}
+  .lead,.note{color:var(--brown)}
+  .note{font-size:14px;margin:6px 0}
+  a{color:var(--cold)}
+  textarea,input{font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:9px 11px;width:100%}
+  textarea#paste{min-height:150px;resize:vertical}
+  button{min-height:46px;padding:9px 20px;border:0;border-radius:999px;background:var(--cold);color:#fff;font:700 16px/1.2 inherit;font-family:inherit;cursor:pointer}
+  button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  button.small{min-height:36px;padding:4px 14px;font-size:14px}
+  button:disabled{opacity:.4;cursor:default}
+  button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+  .msg{font-weight:700;margin:10px 0 0}
+  .msg.bad{color:var(--red)}.msg.good{color:var(--ok)}
+  .order{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+  .order.bad{border-color:var(--red);border-width:2px}
+  .order header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+  .order header b{font-size:17px}
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px 12px}
+  .grid label{display:block;font-size:13.5px;font-weight:700;color:var(--brown)}
+  .grid label input{margin-top:3px;font-weight:400}
+  .c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}
+  .err{display:block;color:var(--red);font-size:13px;font-weight:700;min-height:0}
+  .hint{display:block;font-size:13px;font-weight:400;color:var(--brown)}
+  input[aria-invalid=true]{border-color:var(--red)}
+  .pay{margin:10px 0 0;font-weight:700}
+  .warn{background:#FBE3DF;border-radius:8px;padding:8px 12px;font-size:14px;margin:8px 0 0;color:#7A1C13}
+  ol{padding-left:1.3em}li{margin:5px 0}
+  @media(max-width:640px){.grid{grid-template-columns:1fr 1fr}.c2,.c3{grid-column:span 1}.c4,.c6{grid-column:span 2}}
+</style>
+</head>
+<body>
+<main>
+  <h1>LINE 訂單轉賣貨便匯入檔</h1>
+  <p class="lead">客人用官網表單傳來的 LINE 訂單，貼到這裡就會整理成賣貨便「訂單匯入」的檔案，上傳後訂單直接成立，客人不用註冊會員。只支援 7-11 取貨、取貨付款。</p>
+  <p class="note">這一頁只在你的瀏覽器裡運作，貼上的訂單不會傳到任何地方，關掉頁面就清除。　<a href="staff.html">← 回店家小抄</a></p>
+
+  <h2>1　貼上 LINE 訂單</h2>
+  <textarea id="paste" aria-label="貼上 LINE 訂單訊息" placeholder="把客人傳來的訂單訊息整段貼在這裡，可以一次貼很多則。&#10;&#10;【冷凍包訂購｜7-11 取貨】&#10;・紅燒牛肉湯 × 2&#10;…"></textarea>
+  <div class="row">
+    <button type="button" id="parseBtn">加入訂單</button>
+    <button type="button" class="ghost" id="blankBtn">手動新增一筆</button>
+  </div>
+  <p class="msg" id="parseMsg" role="status"></p>
+
+  <h2>2　檢查每一筆</h2>
+  <p class="note">門市要填 6 碼「店號」。客人只寫門市名稱時，按「查店號」到 7-11 門市查詢找出來再填。</p>
+  <div id="orders"></div>
+  <p class="note" id="empty">還沒有訂單。</p>
+
+  <h2>3　下載並上傳到賣貨便</h2>
+  <p class="msg" id="sumMsg" role="status"></p>
+  <div class="row">
+    <button type="button" id="dlBtn" disabled>下載匯入檔（.xlsx）</button>
+    <button type="button" class="ghost" id="copyBtn" disabled>複製資料列</button>
+  </div>
+  <p class="msg" id="outMsg" role="status"></p>
+  <ol>
+    <li>登入賣貨便，進入「我的賣場 &gt; 新增賣場 &gt; 訂單匯入」。</li>
+    <li>按「請選擇檔案」，選剛下載的檔案，再按「匯入」。</li>
+    <li>匯入成功後，訂單會出現在賣家訂單裡，照平常的方式取號、列印、到 7-11 寄件。</li>
+  </ol>
+  <p class="note">如果賣貨便不接受下載的檔案：改按「複製資料列」，打開官方範本《賣貨便_訂單匯入.xlsm》，點「訂單匯入」工作表的 A7 儲存格貼上，按「驗證」後存檔再上傳。</p>
+</main>
+
+<script src="js/shop-config.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/xlsx-lite.js"></script>
+<script src="js/import.js"></script>
+</body>
+</html>

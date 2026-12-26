@@ -1,7 +1,7 @@
 /* 小牛村 冷凍包訂購頁：品項清單、訂購方式切換、LINE 訂單訊息 */
 (function () {
   'use strict';
-  var S = window.SHOP;
+  var S = window.SHOP, R = window.ORDER_RULES;
   var $ = function (id) { return document.getElementById(id); };
   var qty = {};
   var way = 'myship';
@@ -151,8 +151,8 @@
 
   /* ---------- 表單 ---------- */
   var fields = [
-    { id: 'f-name', err: 'e-name', msg: '請填收件人姓名', ok: function (v) { return v.length >= 2; } },
-    { id: 'f-phone', err: 'e-phone', msg: '請填可以聯絡到你的電話號碼', ok: function (v) { return v.replace(/\D/g, '').length >= 8; } },
+    { id: 'f-name', err: 'e-name', msg: '請填收件人本名，不要加數字或符號', ok: function (v) { return !R.name(v); } },
+    { id: 'f-phone', err: 'e-phone', msg: '請填 09 開頭的 10 碼手機號碼，到貨簡訊會寄到這支手機', ok: function (v) { return !R.phone(v); } },
     { id: 'f-store', err: 'e-store', msg: '請填取貨的 7-11 門市名稱或地址', ok: function (v) { return v.length >= 2; }, when: function () { return way !== 'home'; } },
     { id: 'f-addr', err: 'e-addr', msg: '請填完整的收件地址', ok: function (v) { return v.length >= 6; }, when: function () { return way === 'home'; } }
   ];
@@ -182,7 +182,7 @@
     out.push(s.unknown ? '共 ' + s.count + ' 份（金額請店家回覆）' : '共 ' + s.count + ' 份，小計 ' + money(s.sum) + '（運費另計）');
     out.push('');
     out.push('收件人：' + val('f-name'));
-    out.push('電話：' + val('f-phone'));
+    out.push('電話：' + R.cleanPhone(val('f-phone')));
     out.push(home ? '地址：' + val('f-addr') : '取貨門市：' + val('f-store'));
     if (val('f-note')) out.push('備註：' + val('f-note'));
     return out.join('\n');
