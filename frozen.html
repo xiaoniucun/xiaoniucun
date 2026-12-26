@@ -139,8 +139,8 @@
       <ol class="steps">
         <li><b>打開小牛村的冷凍賣場</b><span>按下面的藍色按鈕就會打開。</span></li>
         <li><b>登入 7-11 會員（OPEN POINT）</b><span>還不是會員的話，用手機號碼免費註冊，大約 1 分鐘。</span></li>
-        <li><b>選口味和數量，選取貨門市</b><span>門市選離你最近的 7-11。收件人姓名請填本名，取貨時店員會核對證件。</span></li>
-        <li><b>送出訂單，等到貨通知</b><span>包裹送到門市後 7-11 會通知你，帶證件到櫃檯領取。</span></li>
+        <li><b>選口味和數量，選取貨門市</b><span>門市選離你最近的 7-11，收件人姓名請填本名。付款選「取貨付款」最簡單，到店再付現金。</span></li>
+        <li><b>送出訂單，等到貨通知</b><span>包裹送到門市後 7-11 會通知你，到櫃檯付現金領取。如果下單時已經先付款，取貨要出示證件。</span></li>
       </ol>
       <a class="btn b-cold block" id="goMyship" target="_blank" rel="noopener" href="#">前往賣貨便下單（冷凍）</a>
       <p class="tip">卡在某一步？直接 <a id="lineHelp" href="#"><b>LINE 問我們</b></a>，或改用上面第二個方式，讓我們幫你處理。</p>
@@ -195,11 +195,18 @@
       </form>
     </div>
 
-    <!-- 方式三：宅配（賣貨便已開店到宅時） -->
+    <!-- 方式三：宅配（賣貨便店到宅） -->
     <div class="panel" id="p-home-myship" hidden>
       <h3 class="serif">宅配也是在賣貨便下單</h3>
-      <p class="lead">步驟跟 7-11 取貨一樣，只有一個地方不同：結帳時「配送方式」請選<b>宅配</b>，再填收件地址。</p>
-      <p><a class="btn b-cold block" id="goMyship2" target="_blank" rel="noopener" href="#">前往賣貨便下單（冷凍）</a></p>
+      <p class="lead">由黑貓宅急便冷凍送到你指定的地址。步驟和 7-11 取貨幾乎一樣，只有兩個地方不同。</p>
+      <ol class="steps">
+        <li><b>打開冷凍賣場，登入 7-11 會員</b><span>和 7-11 取貨的前兩步相同。</span></li>
+        <li><b>配送方式選「宅配」，填收件地址</b><span>只送台灣本島。冷凍品需要有人在家簽收。</span></li>
+        <li><b>下單時線上付款</b><span>宅配要先用信用卡付款，沒有貨到付款。想付現金的話，請改選 7-11 取貨。</span></li>
+        <li><b>等黑貓送到家</b><span id="homeFee"></span></li>
+      </ol>
+      <a class="btn b-cold block" id="goMyship2" target="_blank" rel="noopener" href="#">前往賣貨便下單（冷凍）</a>
+      <p class="tip">沒有信用卡，或不方便線上付款？改用 <a href="#myship"><b>7-11 取貨</b></a>，到店付現金就可以。</p>
     </div>
 
     <!-- 方式三：不提供宅配時 -->
@@ -228,7 +235,7 @@
       <details><summary>運費多少？</summary>
         <p id="faqFee"></p></details>
       <details><summary>怎麼付款？</summary>
-        <p>在賣貨便結帳時選付款方式。選「取貨付款」的話，到門市領包裹時再付現金即可。</p></details>
+        <p><b>7-11 取貨：</b>選「取貨付款」，到門市領包裹時付現金（櫃檯不能刷卡）。也可以下單時先線上付款，這種訂單取貨時要出示證件。<br><b>宅配到家：</b>下單時要先用信用卡線上付款，沒有貨到付款。</p></details>
       <details><summary>多久會到？到了怎麼知道？</summary>
         <p id="faqArrive"></p></details>
       <details><summary>可以宅配到家嗎？</summary>

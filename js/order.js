@@ -37,11 +37,12 @@
 
     var h = S.homeDelivery;
     var homeText = {
-      myship: '可以。在賣貨便結帳時，配送方式選「宅配」並填地址即可。',
+      myship: '可以，由黑貓宅急便冷凍配送，只送台灣本島。一樣在賣貨便下單，配送方式選「宅配」並填地址，下單時用信用卡線上付款（沒有貨到付款）。',
       off: '目前只提供 7-11 門市取貨。門市有冷凍櫃保管，不用在家等貨車，隨時可以去領。',
       ask: '可以詢問。選上面的「想要宅配到家」填好資料，用 LINE 傳給我們，我們會回覆運費與出貨時間。'
     };
     $('faqHome').textContent = homeText[h.mode] || homeText.ask;
+    $('homeFee').textContent = (h.feeText || '宅配運費以賣貨便結帳畫面為準') + '，比 7-11 取貨高一些。';
 
     document.body.classList.add('has-bar');
   }
