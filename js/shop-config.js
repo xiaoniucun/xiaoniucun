@@ -5,8 +5,8 @@
  * frozen.html（訂購頁）、staff.html（店家小抄）會一起更新。
  */
 window.SHOP = {
-  // true = 頁面最上方顯示「草稿」提示。品項、價格確認後改成 false 再上線。
-  draft: true,
+  // true = 頁面最上方顯示「草稿」提示。
+  draft: false,
 
   name: '小牛村',
   phone: '08-8883064',
@@ -26,14 +26,14 @@ window.SHOP = {
   cvs: {
     // 運費文字。留空字串 = 顯示「以賣貨便結帳畫面為準」
     feeText: '',
-    // 到店後幾天內要取貨。null = 不顯示天數
-    pickupDays: null
+    // 到店後幾天內要取貨（賣貨便官方：冷凍 4 天、常溫 7 天）。null = 不顯示天數
+    pickupDays: 4
   },
 
   // 宅配到府
   homeDelivery: {
-    // 'myship' = 走賣貨便「店到宅」（黑貓配送、買家線上付款），請客人在賣貨便結帳時選宅配
-    //            ⚠ 冷凍賣場的物流設定要先勾選「店到宅」
+    // 'myship' = 走賣貨便「黑貓宅配」（買家只能用信用卡線上付款），請客人在賣貨便結帳時選黑貓宅配
+    //            ⚠ 賣場要先開啟「黑貓宅配」，帳務資料管理要先開通信用卡收款
     // 'ask'    = 客人填表後用 LINE 詢問，由店家回覆
     // 'off'    = 不提供宅配，只說明 7-11 取貨
     mode: 'myship',
@@ -46,12 +46,19 @@ window.SHOP = {
     feeText: ''
   },
 
-  // 冷凍包品項。price 填數字；填 null 會顯示「價格請洽店家」。
-  // ⚠ 以下為範例，請換成實際販售的品項與價格。
+  // 品項。資料來源：賣貨便冷凍賣場（2026/12/26 讀取）。改價或增減品項請同步修改這裡。
+  // group = 分類標題；price 填數字，填 null 會顯示「價格請洽店家」。
   products: [
-    { id: 'qingdun', name: '清燉牛肉湯冷凍包', desc: '不辣', price: null },
-    { id: 'congshao', name: '蔥燒牛肉湯冷凍包', desc: '不辣', price: null },
-    { id: 'hongshao', name: '紅燒牛肉湯冷凍包', desc: '小辣', price: null },
-    { id: 'chuanwei', name: '川味牛肉湯冷凍包', desc: '中辣', price: null }
+    { id: 'hongshao', group: '牛肉湯冷凍包', name: '紅燒牛肉湯', desc: '700g・小辣', price: 130 },
+    { id: 'qingdun', group: '牛肉湯冷凍包', name: '清燉牛肉湯', desc: '650g・不辣', price: 130 },
+    { id: 'congshao', group: '牛肉湯冷凍包', name: '蔥燒牛肉湯', desc: '700g・不辣', price: 130 },
+    { id: 'chuanwei', group: '牛肉湯冷凍包', name: '川味牛肉湯', desc: '700g・中辣', price: 130 },
+    { id: 'niujian', group: '秘製滷味', name: '滷牛腱', desc: '約 150g', price: 200 },
+    { id: 'niudu', group: '秘製滷味', name: '滷牛肚', desc: '約 125g', price: 150 },
+    { id: 'huasheng', group: '秘製滷味', name: '香滷花生', desc: '約 250g', price: 100 },
+    { id: 'dougan', group: '秘製滷味', name: '老滷豆干', desc: '約 260g', price: 60 },
+    { id: 'beefjerky', group: '肉乾・辣油', name: '香辣牛肉乾', desc: '200g', price: 220 },
+    { id: 'porkjerky', group: '肉乾・辣油', name: '碳烤豬肉乾', desc: '200g', price: 200 },
+    { id: 'chilioil', group: '肉乾・辣油', name: '特製香辣油', desc: '每罐', price: 100 }
   ]
 };

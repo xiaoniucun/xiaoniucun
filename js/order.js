@@ -31,13 +31,13 @@
 
     $('faqFee').textContent = S.cvs.feeText ||
       '7-11 門市取貨的運費以賣貨便結帳畫面顯示的金額為準。';
-    $('faqArrive').textContent = '出貨後通常 2 到 5 天送到你選的門市，到店時 7-11 會通知你。' +
+    $('faqArrive').textContent = '7-11 取貨：出貨後 2 到 5 天送到你選的門市，到店當天會收到取貨簡訊。' +
       (S.cvs.pickupDays ? '請在到店後 ' + S.cvs.pickupDays + ' 天內取貨，' : '請在通知的期限內取貨，') +
-      '超過期限包裹會被退回。';
+      '超過期限包裹會被退回。宅配到家：出貨後 2 到 3 個工作天由黑貓送達。';
 
     var h = S.homeDelivery;
     var homeText = {
-      myship: '可以，由黑貓宅急便冷凍配送，只送台灣本島。一樣在賣貨便下單，配送方式選「宅配」並填地址，下單時用信用卡線上付款（沒有貨到付款）。',
+      myship: '可以，由黑貓宅急便冷凍配送，只送台灣本島。一樣在賣貨便下單，配送方式選「黑貓宅配」並填地址，下單時用信用卡線上付款（沒有貨到付款）。',
       off: '目前只提供 7-11 門市取貨。門市有冷凍櫃保管，不用在家等貨車，隨時可以去領。',
       ask: '可以詢問。選上面的「想要宅配到家」填好資料，用 LINE 傳給我們，我們會回覆運費與出貨時間。'
     };
@@ -49,8 +49,14 @@
 
   /* ---------- 品項 ---------- */
   function renderGoods() {
-    var ul = $('goods');
+    var box = $('goods'), ul = null, group = null;
     S.products.forEach(function (p) {
+      if (p.group !== group) {
+        group = p.group;
+        if (group) box.appendChild(el('h3', { class: 'grp' }, group));
+        ul = el('ul', { class: 'goods' });
+        box.appendChild(ul);
+      }
       var li = el('li');
       li.appendChild(el('b', null, p.name));
       if (p.desc) li.appendChild(el('span', null, p.desc));
@@ -60,8 +66,9 @@
   }
 
   function renderItems() {
-    var box = $('items');
+    var box = $('items'), group = null;
     S.products.forEach(function (p) {
+      if (p.group && p.group !== group) { group = p.group; box.appendChild(el('h4', { class: 'grp' }, group)); }
       qty[p.id] = 0;
       var row = el('div', { class: 'item' });
       var nm = el('div', { class: 'nm' });

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>冷凍包怎麼訂｜小牛村</title>
-<meta name="description" content="小牛村冷凍包訂購教學：7-11 賣貨便下單、門市取貨。不會用賣貨便也可以用 LINE 請店家幫你訂。">
+<meta name="description" content="小牛村冷凍牛肉湯、滷味訂購教學：7-11 賣貨便下單、門市取貨或黑貓宅配。不會用賣貨便也可以用 LINE 請店家幫你訂。">
 <style>
   :root{--paper:#F3EADA;--paper2:#E8DAC0;--card:#FBF6EC;--ink:#1F1B16;--brown:#6B4A2E;--red:#B22A1E;--cold:#2B5F8A;--line:#D6C4A3;--green:#06C755}
   *{box-sizing:border-box}
@@ -34,7 +34,10 @@
   .block{display:flex;width:100%}
 
   /* 品項 */
-  .goods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;padding:0;list-style:none}
+  .goods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 0;padding:0;list-style:none}
+  .grp{font-size:17px;margin:24px 0 0;color:var(--brown);letter-spacing:.06em}
+  h4.grp{margin:18px 0 0;font-size:15px}
+  h4.grp:first-child{margin-top:4px}
   .goods li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
   .goods b{display:block;font-size:17px}
   .goods span{font-size:14px;color:var(--brown)}
@@ -95,7 +98,7 @@
   footer{background:var(--ink);color:var(--paper2);padding:32px 0 40px;font-size:14px;text-align:center}
   .bar{display:none}
   @media(max-width:720px){
-    .goods{grid-template-columns:1fr}
+    .goods{gap:8px}.goods li{padding:10px 12px}.goods b{font-size:16px}
     .bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
          background:rgba(243,234,218,.96);border-top:1px solid var(--line);z-index:5}
     .bar[hidden]{display:none}
@@ -106,7 +109,7 @@
 </style>
 </head>
 <body>
-<div class="draft" id="draft" hidden>草稿預覽：品項與價格為範例，尚未正式上線</div>
+<div class="draft" id="draft" hidden>草稿預覽，尚未正式上線</div>
 
 <header>
   <div class="wrap">
@@ -138,9 +141,9 @@
       <h3 class="serif">用賣貨便下單，4 個步驟</h3>
       <ol class="steps">
         <li><b>打開小牛村的冷凍賣場</b><span>按下面的藍色按鈕就會打開。</span></li>
-        <li><b>登入 7-11 會員（OPEN POINT）</b><span>還不是會員的話，用手機號碼免費註冊，大約 1 分鐘。</span></li>
-        <li><b>選口味和數量，選取貨門市</b><span>門市選離你最近的 7-11，收件人姓名請填本名。付款選「取貨付款」最簡單，到店再付現金。</span></li>
-        <li><b>送出訂單，等到貨通知</b><span>包裹送到門市後 7-11 會通知你，到櫃檯付現金領取。如果下單時已經先付款，取貨要出示證件。</span></li>
+        <li><b>登入 uniopen 會員（7-11 的會員）</b><span>第一次要用手機號碼免費註冊，之後可以用 LINE 或 Facebook 快速登入。</span></li>
+        <li><b>選品項和數量，選取貨門市</b><span>門市選離你最近的 7-11，收件人姓名請填本名。付款選「取貨付款」最簡單，到店再付現金。</span></li>
+        <li><b>送出訂單，等到貨通知</b><span>包裹到門市會收到取貨簡訊。到櫃檯報姓名和手機末三碼，付現金就能領。如果下單時已經先付款，取貨要出示證件。</span></li>
       </ol>
       <a class="btn b-cold block" id="goMyship" target="_blank" rel="noopener" href="#">前往賣貨便下單（冷凍）</a>
       <p class="tip">卡在某一步？直接 <a id="lineHelp" href="#"><b>LINE 問我們</b></a>，或改用上面第二個方式，讓我們幫你處理。</p>
@@ -200,10 +203,10 @@
       <h3 class="serif">宅配也是在賣貨便下單</h3>
       <p class="lead">由黑貓宅急便冷凍送到你指定的地址。步驟和 7-11 取貨幾乎一樣，只有兩個地方不同。</p>
       <ol class="steps">
-        <li><b>打開冷凍賣場，登入 7-11 會員</b><span>和 7-11 取貨的前兩步相同。</span></li>
-        <li><b>配送方式選「宅配」，填收件地址</b><span>只送台灣本島。冷凍品需要有人在家簽收。</span></li>
+        <li><b>打開冷凍賣場，登入 uniopen 會員</b><span>和 7-11 取貨的前兩步相同。</span></li>
+        <li><b>配送方式選「黑貓宅配」，填收件地址</b><span>只送台灣本島，可以指定希望送達的時段。冷凍品需要有人在家簽收。</span></li>
         <li><b>下單時線上付款</b><span>宅配要先用信用卡付款，沒有貨到付款。想付現金的話，請改選 7-11 取貨。</span></li>
-        <li><b>等黑貓送到家</b><span id="homeFee"></span></li>
+        <li><b>等黑貓送到家</b><span>出貨後 2 到 3 個工作天送達。<span id="homeFee"></span></span></li>
       </ol>
       <a class="btn b-cold block" id="goMyship2" target="_blank" rel="noopener" href="#">前往賣貨便下單（冷凍）</a>
       <p class="tip">沒有信用卡，或不方便線上付款？改用 <a href="#myship"><b>7-11 取貨</b></a>，到店付現金就可以。</p>
@@ -220,9 +223,9 @@
 
 <section>
   <div class="wrap">
-    <h2 class="serif">有哪些冷凍包</h2>
-    <ul class="goods" id="goods"></ul>
-    <p class="note">實際品項、庫存與價格以賣貨便賣場為準。</p>
+    <h2 class="serif">可以訂什麼</h2>
+    <div id="goods"></div>
+    <p class="note">以上都在同一個冷凍賣場，可以一起下單、一起寄。實際品項、庫存與價格以賣貨便賣場為準。</p>
   </div>
 </section>
 
@@ -230,8 +233,8 @@
   <div class="wrap">
     <h2 class="serif">常見問題</h2>
     <div style="margin-top:18px">
-      <details><summary>一定要加入 7-11 會員嗎？</summary>
-        <p>用賣貨便下單需要登入 OPEN POINT 會員，用手機號碼就能免費註冊。不想註冊也沒關係，改選「不會用賣貨便，請店家幫我」，用 LINE 訂就可以。</p></details>
+      <details><summary>一定要加入會員嗎？</summary>
+        <p>用賣貨便下單需要登入 uniopen 會員（7-11 的會員），用手機號碼就能免費註冊，之後可用 LINE 或 Facebook 快速登入。不想註冊也沒關係，改選「不會用賣貨便，請店家幫我」，用 LINE 訂就可以。</p></details>
       <details><summary>運費多少？</summary>
         <p id="faqFee"></p></details>
       <details><summary>怎麼付款？</summary>
@@ -241,7 +244,7 @@
       <details><summary>可以宅配到家嗎？</summary>
         <p id="faqHome"></p></details>
       <details><summary>可以跟牛肉乾、辣油一起訂嗎？</summary>
-        <p>牛肉乾、豬肉乾、辣油是常溫商品，和冷凍包分開寄送，需要到 <a id="goAmbient" href="#" target="_blank" rel="noopener"><b>常溫賣場</b></a> 另外下一張訂單。</p></details>
+        <p>可以。冷凍賣場裡也有牛肉乾、豬肉乾和辣油，和冷凍包一起下單、一起寄就好。如果只買肉乾或辣油，到 <a id="goAmbient" href="#" target="_blank" rel="noopener"><b>常溫賣場</b></a> 下單，運費比較省。</p></details>
     </div>
   </div>
 </section>
