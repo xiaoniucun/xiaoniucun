@@ -34,7 +34,7 @@
 
   function blank() {
     return { id: ++seq, name: '', phone: '', store: '', storeText: '', goods: '', amount: '',
-      fee: String(CFG.fee), date: today(), note: '', extra: CFG.source, warns: [] };
+      fee: String(CFG.fee), date: today(), note: '', extra: CFG.source, warns: [], qty: {}, manual: false };
   }
 
   /* ---------- 解析 LINE 訊息 ---------- */
@@ -63,7 +63,7 @@
         if (!it) continue;
         var p = byName[it[1]], q = Number(it[2]);
         items.push(it[1] + '*' + q);
-        if (p && p.price != null) sum += p.price * q; else unknown.push(it[1]);
+        if (p && p.price != null) { sum += p.price * q; o.qty[p.id] = (o.qty[p.id] || 0) + q; } else unknown.push(it[1]);
       }
 
       o.name = field('收件人');
@@ -164,12 +164,49 @@
         grid.appendChild(lab);
       });
       card.appendChild(grid);
+      card.appendChild(picker(o, card));
       card.appendChild(el('p', { class: 'pay' }));
       o.warns.forEach(function (w) { card.appendChild(el('p', { class: 'warn' }, w)); });
       box.appendChild(card);
       refreshCard(o);
     });
     refreshSummary();
+  }
+
+  // 品項選單：代客人填單時用點的，自動帶出「商品」和「訂單金額」
+  function picker(o, card) {
+    var box = el('details', { class: 'pick' });
+    if (o.manual) box.setAttribute('open', '');
+    box.appendChild(el('summary', null, '用品項選單填商品和金額'));
+    var list = el('div', { class: 'picklist' });
+    S.products.forEach(function (p) {
+      if (p.price == null) return;
+      var row = el('div', { class: 'pickrow' });
+      row.appendChild(el('span', null, p.name + '　$' + p.price));
+      var minus = el('button', { type: 'button', class: 'ghost small', 'aria-label': p.name + ' 減少一份' }, '−');
+      var out = el('output', null, String(o.qty[p.id] || 0));
+      var plus = el('button', { type: 'button', class: 'ghost small', 'aria-label': p.name + ' 增加一份' }, '+');
+      function set(n) {
+        o.qty[p.id] = Math.max(0, Math.min(99, n));
+        out.textContent = o.qty[p.id];
+        var items = [], sum = 0;
+        S.products.forEach(function (x) {
+          var q = o.qty[x.id] || 0;
+          if (q) { items.push(x.name + '*' + q); sum += x.price * q; }
+        });
+        o.goods = items.join('、');
+        o.amount = items.length ? String(sum) : '';
+        card.querySelector('input[data-k="goods"]').value = o.goods;
+        card.querySelector('input[data-k="amount"]').value = o.amount;
+        refreshCard(o); refreshSummary();
+      }
+      minus.addEventListener('click', function () { set((o.qty[p.id] || 0) - 1); });
+      plus.addEventListener('click', function () { set((o.qty[p.id] || 0) + 1); });
+      row.appendChild(minus); row.appendChild(out); row.appendChild(plus);
+      list.appendChild(row);
+    });
+    box.appendChild(list);
+    return box;
   }
 
   /* ---------- 匯出 ---------- */
@@ -224,7 +261,15 @@
     say('parseMsg', '加入 ' + added + ' 筆' + (dup ? '，略過 ' + dup + ' 筆重複的' : '') + '。', added > 0);
     render();
   });
-  $('blankBtn').addEventListener('click', function () { orders.push(blank()); render(); });
+  $('blankBtn').addEventListener('click', function () {
+    var o = blank();
+    o.manual = true;
+    o.extra = '電話或現場代訂';
+    orders.push(o); render();
+    var card = document.querySelector('.order[data-id="' + o.id + '"]');
+    card.scrollIntoView({ block: 'start' });
+    card.querySelector('input[data-k="name"]').focus({ preventScroll: true });
+  });
   $('dlBtn').addEventListener('click', download);
   $('copyBtn').addEventListener('click', copyRows);
   render();

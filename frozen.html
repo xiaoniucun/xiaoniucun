@@ -142,8 +142,8 @@
       <ol class="steps">
         <li><b>打開小牛村的冷凍賣場</b><span>按下面的藍色按鈕就會打開。</span></li>
         <li><b>登入 uniopen 會員（7-11 的會員）</b><span>第一次要用手機號碼免費註冊，之後可以用 LINE 或 Facebook 快速登入。</span></li>
-        <li><b>選品項和數量，選取貨門市</b><span>門市選離你最近的 7-11，收件人姓名請填本名。付款選「取貨付款」最簡單，到店再付現金。</span></li>
-        <li><b>送出訂單，等到貨通知</b><span>包裹到門市會收到取貨簡訊。到櫃檯報姓名和手機末三碼，付現金就能領。如果下單時已經先付款，取貨要出示證件。</span></li>
+        <li><b>選品項和數量，選取貨門市</b><span>門市選離你最近的 7-11，收件人姓名請填本名。付款方式是「取貨付款」，到店再付現金。</span></li>
+        <li><b>送出訂單，等到貨通知</b><span>包裹到門市會收到取貨簡訊。到櫃檯報姓名和手機末三碼，付現金就能領。</span></li>
       </ol>
       <a class="btn b-cold block" id="goMyship" target="_blank" rel="noopener" href="#">前往賣貨便下單（冷凍）</a>
       <p class="tip">卡在某一步？直接 <a id="lineHelp" href="#"><b>LINE 問我們</b></a>，或改用上面第二個方式，讓我們幫你處理。</p>
@@ -189,7 +189,7 @@
           <button type="submit" class="btn b-line">用 LINE 傳送訂單</button>
           <button type="button" class="btn b-ghost" id="copyBtn">複製訂單文字</button>
         </div>
-        <p class="note">你填的內容不會存在這個網站上，只會變成一則 LINE 訊息，由你自己按下傳送。我們收到後會回覆金額、運費與付款方式。</p>
+        <p class="note">你填的內容不會存在這個網站上，只會變成一則 LINE 訊息，由你自己按下傳送。我們收到後會幫你在賣貨便下單，並用 LINE 回覆確認。</p>
         <div class="sent" id="sent" hidden>
           <b id="sentMsg"></b>
           <p class="note" style="margin:6px 0 0">沒有跳到 LINE？先按「複製訂單文字」，再打開 <a id="lineAdd" href="#" target="_blank" rel="noopener"><b>小牛村 LINE</b></a> 貼上傳送。</p>
@@ -238,7 +238,7 @@
       <details><summary>運費多少？</summary>
         <p id="faqFee"></p></details>
       <details><summary>怎麼付款？</summary>
-        <p><b>7-11 取貨：</b>選「取貨付款」，到門市領包裹時付現金（櫃檯不能刷卡）。也可以下單時先線上付款，這種訂單取貨時要出示證件。<br><b>宅配到家：</b>下單時要先用信用卡線上付款，沒有貨到付款。</p></details>
+        <p id="faqPay"></p></details>
       <details><summary>多久會到？到了怎麼知道？</summary>
         <p id="faqArrive"></p></details>
       <details><summary>可以宅配到家嗎？</summary>

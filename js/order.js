@@ -30,7 +30,7 @@
     ['lineHelp', 'lineHelp2', 'barLine'].forEach(function (id) { $(id).href = ask; });
 
     $('faqFee').textContent = S.cvs.feeText ||
-      '7-11 門市取貨的運費以賣貨便結帳畫面顯示的金額為準。';
+      '運費是 7-11 公告的冷凍取貨運費，目前每筆 ' + S.orderImport.fee + ' 元，由訂購人負擔，取貨時和商品金額一起付。7-11 調整時以賣貨便結帳畫面為準。';
     $('faqArrive').textContent = '7-11 取貨：出貨後 2 到 5 天送到你選的門市，到店當天會收到取貨簡訊。' +
       (S.cvs.pickupDays ? '請在到店後 ' + S.cvs.pickupDays + ' 天內取貨，' : '請在通知的期限內取貨，') +
       '超過期限包裹會被退回。宅配到家：出貨後 2 到 3 個工作天由黑貓送達。';
@@ -42,6 +42,8 @@
       ask: '可以詢問。選上面的「想要宅配到家」填好資料，用 LINE 傳給我們，我們會回覆運費與出貨時間。'
     };
     $('faqHome').textContent = homeText[h.mode] || homeText.ask;
+    $('faqPay').textContent = '到 7-11 領包裹時付現金就可以（櫃檯不能刷卡），不用先匯款，也不用線上刷卡。' +
+      (h.mode === 'myship' ? '宅配到家則要在下單時先用信用卡線上付款，沒有貨到付款。' : '');
     $('homeFee').textContent = (h.feeText || '宅配運費以賣貨便結帳畫面為準') + '，比 7-11 取貨高一些。';
 
     document.body.classList.add('has-bar');
@@ -111,8 +113,10 @@
     var s = summary(), t = $('total');
     t.textContent = '';
     if (!s.count) { t.textContent = '尚未選擇品項'; return; }
-    t.appendChild(document.createTextNode('共 ' + s.count + ' 份' + (s.unknown ? '' : '　小計 ' + money(s.sum))));
+    var fee = S.orderImport.fee, cvs = way !== 'home';
+    t.appendChild(document.createTextNode('共 ' + s.count + ' 份' + (s.unknown ? '' : '　小計 ' + money(s.sum) + (cvs ? '　運費 ' + money(fee) : ''))));
     var h = S.homeDelivery, tail = s.unknown ? '金額與運費由店家回覆確認' : '運費另計，由店家回覆確認';
+    if (cvs && !s.unknown) tail = '到 7-11 取貨時付 ' + money(s.sum + fee) + '（現金）。運費是 7-11 公告價，若有調整我們會在 LINE 告訴你。';
     if (way === 'home' && h.minAmount && !s.unknown && s.sum < h.minAmount) {
       tail = '宅配需滿 ' + money(h.minAmount) + '，還差 ' + money(h.minAmount - s.sum);
     }
@@ -142,7 +146,7 @@
         ? ['宅配到府由我們另外安排出貨。', h.shipDay ? h.shipDay + '統一出貨。' : '',
            h.minAmount ? '需滿 ' + money(h.minAmount) + '。' : '',
            h.feeText ? h.feeText + '。' : '運費與出貨時間我們會用 LINE 回覆你。'].join('')
-        : '不用註冊、不用下載。選好品項、留下取貨門市，我們幫你安排寄到 7-11。';
+        : '不用註冊、不用下載。選好品項、留下取貨門市，我們幫你在賣貨便下單、寄到 7-11，取貨時再付現金。';
       $('formLead').textContent = lead;
       renderTotal();
     }
@@ -179,7 +183,9 @@
   function orderText() {
     var s = summary(), home = way === 'home';
     var out = [home ? '【冷凍包訂購｜宅配】' : '【冷凍包訂購｜7-11 取貨】'].concat(s.lines);
-    out.push(s.unknown ? '共 ' + s.count + ' 份（金額請店家回覆）' : '共 ' + s.count + ' 份，小計 ' + money(s.sum) + '（運費另計）');
+    if (s.unknown) out.push('共 ' + s.count + ' 份（金額請店家回覆）');
+    else if (home) out.push('共 ' + s.count + ' 份，小計 ' + money(s.sum) + '（運費另計）');
+    else out.push('共 ' + s.count + ' 份，小計 ' + money(s.sum) + '，運費 ' + money(S.orderImport.fee) + '，取貨時付 ' + money(s.sum + S.orderImport.fee));
     out.push('');
     out.push('收件人：' + val('f-name'));
     out.push('電話：' + R.cleanPhone(val('f-phone')));
